@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hitung rata rata</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <center>
+    <font face="Cascadia Mono"><h1>Hitung Rata-Rata Nilai</h1></body></font>
+    <hr>
+    </center>
+    <form id="rataRataForm">
+        <label for="PABP">Nilai PABP:</label>
+        <input type="number" id="PABP" required><br><br>
+        <label for="MTK">Nilai MTK:</label>
+        <input type="number" id="MTK" required><br><br>
+        <label for="DPK">Nilai DPK</label>
+        <input type="number" id="DPK" required><br><br>
+        <button type="submit"  class="btn">Hitung Rata-Rata</button>
+    </form>
+    <center>
+    <font face="Cascadia Mono"><h2 id="hasilRataRata"></h2></font>
+    </center>
+
+    <script>
+        document.getElementById('rataRataForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const nilai1 = parseFloat(document.getElementById('PABP').value);
+            const nilai2 = parseFloat(document.getElementById('MTK').value);
+            const nilai3 = parseFloat(document.getElementById('DPK').value);
+            const rataRata = (PABP + MTK + DPK) / 3;
+            document.getElementById('hasilRataRata').innerText = 'Rata-Rata: ' + rataRata.toFixed(2);
+        });
+    </script>
+</html>
